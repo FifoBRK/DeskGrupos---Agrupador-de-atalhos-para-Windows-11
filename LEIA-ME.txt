@@ -1,0 +1,35 @@
+DeskGrupos - grupos de atalhos na área de trabalho do Windows 11
+
+INSTALAR
+  Coloque o DeskGrupos.exe numa pasta fixa (ex.: Documentos\DeskGrupos) e abra.
+  Não precisa instalar nada nem ser administrador.
+  O Windows pode avisar "editor desconhecido", porque o programa não tem assinatura digital:
+  Mais informações > Executar assim mesmo.
+
+USAR
+  Novo grupo ........ painel do DeskGrupos (ícone perto do relógio)
+  Adicionar ......... arraste atalhos, programas, pastas ou links para o grupo,
+                      ou clique com o botão direito no grupo
+  Mover ............. arraste o fundo ou o nome do grupo, inclusive para outra tela
+  Tamanho ........... arraste o canto inferior direito, ou escolha no painel
+  Abrir atalho ...... um clique
+  Pasta 1 x 1 ....... um clique mostra todos os atalhos
+  Recolhido ......... botão direito > Manter recolhido: o grupo fica do tamanho de um ícone,
+                      um clique abre no tamanho configurado e clicar fora fecha
+  Reordenar ......... arraste o atalho dentro do grupo ou para outro grupo
+  Tirar do grupo .... arraste o atalho para um espaço vazio da área de trabalho,
+                      ou botão direito > Mover para a área de trabalho
+  Ícone sumiu? ...... painel > Mostrar ícones escondidos (os que ficaram atrás de um grupo)
+  Atualizar ......... saia pelo ícone perto do relógio e troque o .exe; os grupos continuam
+
+BOM SABER
+  - Atalho (.lnk/.url) arrastado da área de trabalho sai dela e fica guardado no grupo.
+    Ao remover o atalho ou excluir o grupo, ele volta. Dá para desligar no painel.
+    Arquivos comuns, programas e pastas nunca são movidos.
+  - Os dados ficam em %APPDATA%\DeskGrupos (config.json, Atalhos e log.txt).
+  - Para desinstalar: exclua os grupos (os atalhos voltam), desligue "Iniciar com o
+    Windows", saia pelo ícone perto do relógio e apague o .exe e a pasta acima.
+
+COMPILAR (opcional, com o SDK do .NET 8)
+  dotnet publish src -c Release -f net48
+  dotnet run --project tests

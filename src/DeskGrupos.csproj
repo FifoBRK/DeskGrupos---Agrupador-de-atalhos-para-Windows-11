@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- net48 já vem no Windows 11: um único .exe, sem instalar nada -->
+    <TargetFrameworks>net48</TargetFrameworks>
+    <TargetFrameworks Condition="'$(ComNet8)' == 'true'">net48;net8.0-windows</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>DeskGrupos</RootNamespace>
+    <AssemblyName>DeskGrupos</AssemblyName>
+    <Version>1.3.0</Version>
+    <Product>DeskGrupos</Product>
+    <AssemblyTitle>DeskGrupos - grupos de atalhos na área de trabalho</AssemblyTitle>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <!-- 32 bits trocaria System32 por SysWOW64 e quebraria atalhos -->
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>none</DebugType>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <GenerateSupportedRuntime>true</GenerateSupportedRuntime>
+    <NoWarn>$(NoWarn);WFAC010;WFO0003;CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="app.ico" />
+  </ItemGroup>
+</Project>
